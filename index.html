@@ -1,1 +1,573 @@
 Initial commit - homepage
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neos Fitness - Palestra Verona</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #ffffff;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: #ff6b35;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff6b35;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #fff;
+            padding: 6rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid #ff6b35;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1.5px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 2rem;
+            color: #ccc;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: #ff6b35;
+            color: #000;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid #ff6b35;
+        }
+
+        .hero-cta:hover {
+            background: transparent;
+            color: #ff6b35;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #ff6b35;
+            border-radius: 2px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: #f9f9f9;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 24px;
+            margin-bottom: 1rem;
+            color: #ff6b35;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8555 100%);
+            border-radius: 8px;
+        }
+
+        /* GRID CARDS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            transform: translateY(-4px);
+            border-color: #ff6b35;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: #ff6b35;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* TRAINER CARDS */
+        .trainer-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .trainer-card:hover {
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+            border-color: #ff6b35;
+        }
+
+        .trainer-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff8555 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .trainer-info {
+            padding: 1.5rem;
+        }
+
+        .trainer-info h3 {
+            font-size: 18px;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .trainer-info p {
+            color: #ff6b35;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .trainer-info span {
+            color: #999;
+            font-size: 13px;
+        }
+
+        /* PRICING */
+        .pricing {
+            background: #f9f9f9;
+        }
+
+        .price-card {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .price-card.featured {
+            border-color: #ff6b35;
+            transform: scale(1.05);
+            box-shadow: 0 12px 32px rgba(255, 107, 53, 0.2);
+        }
+
+        .price-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff6b35;
+            color: #fff;
+            padding: 4px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 20px;
+        }
+
+        .price-card h3 {
+            font-size: 22px;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .price-amount {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .price-amount span {
+            font-size: 16px;
+            color: #999;
+        }
+
+        .price-features {
+            text-align: left;
+            margin: 2rem 0;
+            list-style: none;
+        }
+
+        .price-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .price-btn {
+            width: 100%;
+            padding: 12px;
+            background: #000;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .price-btn:hover {
+            background: #ff6b35;
+        }
+
+        .price-card.featured .price-btn {
+            background: #ff6b35;
+            color: #000;
+        }
+
+        .price-card.featured .price-btn:hover {
+            background: #000;
+            color: #ff6b35;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: #000;
+            color: #fff;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: #fff;
+        }
+
+        .contact h2::after {
+            background: #ff6b35;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .contact-item h3 {
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #1a1a1a;
+            color: #999;
+            text-align: center;
+            padding: 2rem;
+            font-size: 14px;
+            border-top: 2px solid #ff6b35;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .price-card.featured {
+                transform: scale(1);
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">NEOS</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#classi">Classi</a></li>
+            <li><a href="#trainer">Trainer</a></li>
+            <li><a href="#prezzi">Prezzi</a></li>
+            <li><a href="#contatti">Contatti</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Trasforma il tuo corpo</h1>
+        <p>La palestra premium di Verona dove l'eccellenza incontra la passione per il fitness</p>
+        <a href="#" class="hero-cta">Inizia Ora</a>
+    </section>
+
+    <section class="about" id="about">
+        <h2>Chi Siamo</h2>
+        <div class="about-content">
+            <div>
+                <h3>Neos Fitness</h3>
+                <p>Dal 2015 siamo il punto di riferimento per chi vuole allenarsi seriamente a Verona. Con attrezzature all'avanguardia, trainer qualificati e un ambiente motivante, aiutiamo centinaia di atleti a raggiungere i loro obiettivi.</p>
+                <p><strong>Ubicazione:</strong> Via Maiella 6, 37132 Verona</p>
+                <p><strong>Telefono:</strong> +39 045 892 1421</p>
+            </div>
+            <div class="about-image"></div>
+        </div>
+    </section>
+
+    <section id="classi">
+        <h2>Le Nostre Classi</h2>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">💪</div>
+                <h3>Muscolazione</h3>
+                <p>Programmi intensivi per il potenziamento muscolare con i nostri professionisti</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏃</div>
+                <h3>Cardio</h3>
+                <p>Allenamenti cardio per migliorare la resistenza e la salute cardiovascolare</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧘</div>
+                <h3>Yoga</h3>
+                <p>Sessioni di yoga per flessibilità, equilibrio e benessere mentale</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🚴</div>
+                <h3>Spinning</h3>
+                <p>Classi di cycling ad alta energia in gruppo per motivazione massima</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>CrossFit</h3>
+                <p>Training funzionale intenso per sviluppare forza, potenza e resistenza</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Personal Training</h3>
+                <p>Programmi personalizzati one-to-one con i nostri esperti trainer</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="trainer">
+        <h2>I Nostri Trainer</h2>
+        <div class="grid">
+            <div class="trainer-card">
+                <div class="trainer-image">👨‍🏫</div>
+                <div class="trainer-info">
+                    <h3>Marco Rossi</h3>
+                    <p>Specialista Muscolazione</p>
+                    <span>Cert. IFBB Pro</span>
+                </div>
+            </div>
+            <div class="trainer-card">
+                <div class="trainer-image">👩‍🏫</div>
+                <div class="trainer-info">
+                    <h3>Sofia Bianchi</h3>
+                    <p>Specialista Yoga & Pilates</p>
+                    <span>Cert. Yoga Alliance</span>
+                </div>
+            </div>
+            <div class="trainer-card">
+                <div class="trainer-image">👨‍🏫</div>
+                <div class="trainer-info">
+                    <h3>Luca Verdi</h3>
+                    <p>Specialista CrossFit</p>
+                    <span>Cert. CrossFit Level 2</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing" id="prezzi">
+        <h2>I Nostri Abbonamenti</h2>
+        <div class="grid">
+            <div class="price-card">
+                <h3>Base</h3>
+                <div class="price-amount">29<span>€/mese</span></div>
+                <ul class="price-features">
+                    <li>✓ Accesso palestra</li>
+                    <li>✓ Orari completi</li>
+                    <li>✓ Accesso spogliatoi</li>
+                    <li>✗ Lezioni incluse</li>
+                </ul>
+                <button class="price-btn">Scegli</button>
+            </div>
+            <div class="price-card featured">
+                <h3>Premium</h3>
+                <div class="price-amount">59<span>€/mese</span></div>
+                <ul class="price-features">
+                    <li>✓ Accesso palestra illimitato</li>
+                    <li>✓ Tutte le lezioni</li>
+                    <li>✓ Personal Training (2 sessioni)</li>
+                    <li>✓ Programma personalizzato</li>
+                </ul>
+                <button class="price-btn">Scegli</button>
+            </div>
+            <div class="price-card">
+                <h3>Elite</h3>
+                <div class="price-amount">99<span>€/mese</span></div>
+                <ul class="price-features">
+                    <li>✓ Tutto incluso Premium</li>
+                    <li>✓ Personal Training illimitato</li>
+                    <li>✓ Consulenza nutrizionale</li>
+                    <li>✓ Accesso a tutti gli orari</li>
+                </ul>
+                <button class="price-btn">Scegli</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contatti">
+        <h2>Contattaci</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>Indirizzo</h3>
+                <p>Via Maiella 6<br>37132 Verona</p>
+            </div>
+            <div class="contact-item">
+                <h3>Telefono</h3>
+                <p>+39 045 892 1421</p>
+            </div>
+            <div class="contact-item">
+                <h3>Orari</h3>
+                <p>Lun-Ven: 8-22<br>Sab: 8-18 | Dom: 8-13</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Neos Fitness - Palestra Premium Verona | Tutti i diritti riservati</p>
+    </footer>
+</body>
+</html>S
